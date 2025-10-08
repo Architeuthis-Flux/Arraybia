@@ -1,0 +1,94 @@
+//
+// !!! WARNING !!! AUTO-GENERATED FILE!
+// PLEASE DO NOT MODIFY IT AND USE "platformio.ini":
+// https://docs.platformio.org/page/projectconf/section_env_build.html#build-flags
+//
+{
+    "configurations": [
+        {
+            "name": "PlatformIO",
+            "includePath": [
+                "/Users/kevinsanto/Documents/PlatformIO/Projects/arraybiaNew/include",
+                "/Users/kevinsanto/Documents/PlatformIO/Projects/arraybiaNew/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Wire/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/cores/dxcore/api/deprecated",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/cores/dxcore",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/variants/48pin-standard",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/AzduinoMAX38903/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Comparator/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/DxCore/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/EEPROM/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Event/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Flash/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Logic/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Opamp/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/SD/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/SPI/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Servo/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Servo_DxCore/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/SoftwareSerial/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/USERSIG/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/ZCD/src",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/tinyNeoPixel",
+                "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/tinyNeoPixel_Static",
+                ""
+            ],
+            "browse": {
+                "limitSymbolsToIncludedHeaders": true,
+                "path": [
+                    "/Users/kevinsanto/Documents/PlatformIO/Projects/arraybiaNew/include",
+                    "/Users/kevinsanto/Documents/PlatformIO/Projects/arraybiaNew/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Wire/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/cores/dxcore/api/deprecated",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/cores/dxcore",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/variants/48pin-standard",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/AzduinoMAX38903/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Comparator/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/DxCore/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/EEPROM/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Event/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Flash/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Logic/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Opamp/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/SD/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/SPI/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Servo/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Servo_DxCore/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/SoftwareSerial/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/USERSIG/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/ZCD/src",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/tinyNeoPixel",
+                    "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/tinyNeoPixel_Static",
+                    ""
+                ]
+            },
+            "defines": [
+                "PLATFORMIO=60118",
+                "ARDUINO_AVR_AVR128DB48",
+                "ARDUINO_avrdb",
+                "F_CPU=24000000L",
+                "ARDUINO_ARCH_MEGAAVR",
+                "ARDUINO=10808",
+                "CLOCK_SOURCE=0",
+                "DXCORE=\"1.5.6\"",
+                "DXCORE_MAJOR=1UL",
+                "DXCORE_MINOR=5UL",
+                "DXCORE_PATCH=6UL",
+                "DXCORE_RELEASED=1",
+                "CORE_ATTACH_ALL",
+                "TWI_MORS_SINGLE",
+                "MILLIS_USE_TIMERB2",
+                ""
+            ],
+            "cStandard": "gnu11",
+            "cppStandard": "gnu++17",
+            "compilerPath": "/Users/kevinsanto/.platformio/packages/toolchain-atmelavr/bin/avr-gcc",
+            "compilerArgs": [
+                "-mmcu=avr128db48",
+                "-mrelax",
+                ""
+            ]
+        }
+    ],
+    "version": 4
+}

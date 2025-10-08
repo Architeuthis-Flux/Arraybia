@@ -1,0 +1,442 @@
+#include <Arduino.h>
+
+const unsigned int arrow[][8] = {
+{
+  0b00010000,
+  0b00111000,
+  0b01111100,
+  0b00010000,
+  0b00010000,
+  0b00010000,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b00011110,
+  0b00001110,
+  0b00001110,
+  0b00010010,
+  0b00100000,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000100,
+  0b00000110,
+  0b00111111,
+  0b00000110,
+  0b00000100,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00100000,
+  0b00010010,
+  0b00001110,
+  0b00001110,
+  0b00011110,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00001000,
+  0b00001000,
+  0b00001000,
+  0b00111110,
+  0b00011100,
+  0b00001000
+},{
+  0b00000000,
+  0b00000000,
+  0b00000100,
+  0b01001000,
+  0b01110000,
+  0b01110000,
+  0b01111000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00100000,
+  0b01100000,
+  0b11111100,
+  0b01100000,
+  0b00100000,
+  0b00000000
+},{
+  0b00000000,
+  0b01111000,
+  0b01110000,
+  0b01110000,
+  0b01001000,
+  0b00000100,
+  0b00000000,
+  0b00000000
+}};
+
+const unsigned int arrowShort[][8] = {
+{
+  0b00000000,
+  0b00011000,
+  0b00111100,
+  0b00011000,
+  0b00011000,
+  0b00000000,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b00001110,
+  0b00001110,
+  0b00011110,
+  0b00011000,
+  0b00000000,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00000100,
+  0b00011110,
+  0b00011110,
+  0b00000100,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00000000,
+  0b00011000,
+  0b00011110,
+  0b00001110,
+  0b00001110,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00000000,
+  0b00011000,
+  0b00011000,
+  0b00111100,
+  0b00011000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00000000,
+  0b00011000,
+  0b01111000,
+  0b01110000,
+  0b01110000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00100000,
+  0b01111000,
+  0b01111000,
+  0b00100000,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b01110000,
+  0b01110000,
+  0b01111000,
+  0b00011000,
+  0b00000000,
+  0b00000000,
+  0b00000000
+}};
+const unsigned int arrowLong[][8] = {
+{
+  0b00011000,
+  0b00111100,
+  0b00011000,
+  0b00011000,
+  0b00011000,
+  0b00000000,
+  0b00000000,
+  0b00000000
+},{
+  0b00000111,
+  0b00000111,
+  0b00001111,
+  0b00011100,
+  0b00011000,
+  0b00000000,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00000010,
+  0b00011111,
+  0b00011111,
+  0b00000010,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00000000,
+  0b00011000,
+  0b00011100,
+  0b00001111,
+  0b00000111,
+  0b00000111
+},{
+  0b00000000,
+  0b00000000,
+  0b00000000,
+  0b00011000,
+  0b00011000,
+  0b00011000,
+  0b00111100,
+  0b00011000
+},{
+  0b00000000,
+  0b00000000,
+  0b00000000,
+  0b00011000,
+  0b00111000,
+  0b11110000,
+  0b11100000,
+  0b11100000
+},{
+  0b00000000,
+  0b00000000,
+  0b01000000,
+  0b11111000,
+  0b11111000,
+  0b01000000,
+  0b00000000,
+  0b00000000
+},{
+  0b11100000,
+  0b11100000,
+  0b11110000,
+  0b00111000,
+  0b00011000,
+  0b00000000,
+  0b00000000,
+  0b00000000
+}};
+
+unsigned int circle[][8] = {
+{
+  0b00000000,
+  0b00000000,
+  0b00000000,
+  0b00011000,
+  0b00011000,
+  0b00000000,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00011000,
+  0b00100100,
+  0b00100100,
+  0b00011000,
+  0b00000000,
+  0b00000000
+},{
+  0b00000000,
+  0b00011000,
+  0b00100100,
+  0b01000010,
+  0b01000010,
+  0b00100100,
+  0b00011000,
+  0b00000000
+},{
+  0b00011000,
+  0b00100100,
+  0b01000010,
+  0b10000001,
+  0b10000001,
+  0b01000010,
+  0b00100100,
+  0b00011000
+},{
+  0b00111100,
+  0b01000010,
+  0b10000001,
+  0b10000001,
+  0b10000001,
+  0b10000001,
+  0b01000010,
+  0b00111100
+},{
+  0b00011000,
+  0b00100100,
+  0b01000010,
+  0b10000001,
+  0b10000001,
+  0b01000010,
+  0b00100100,
+  0b00011000
+},{
+  0b00000000,
+  0b00011000,
+  0b00100100,
+  0b01000010,
+  0b01000010,
+  0b00100100,
+  0b00011000,
+  0b00000000
+},{
+  0b00000000,
+  0b00000000,
+  0b00011000,
+  0b00100100,
+  0b00100100,
+  0b00011000,
+  0b00000000,
+  0b00000000
+}};
+
+
+enum {
+    // Registers
+    MMC5633NJL_REG_XOUT0                    = 0x00,
+    MMC5633NJL_REG_XOUT1                    = 0x01,
+    MMC5633NJL_REG_YOUT0                    = 0x02,
+    MMC5633NJL_REG_YOUT1                    = 0x03,
+    MMC5633NJL_REG_ZOUT0                    = 0x04,
+    MMC5633NJL_REG_ZOUT1                    = 0x05,
+    MMC5633NJL_REG_XOUT2                    = 0x06,
+    MMC5633NJL_REG_YOUT2                    = 0x07,
+    MMC5633NJL_REG_ZOUT2                    = 0x08,
+
+    MMC5633NJL_REG_TOUT                     = 0x09,
+    MMC5633NJL_REG_TPH0                     = 0x0A,
+    MMC5633NJL_REG_TPH1                     = 0x0B,
+    MMC5633NJL_REG_TU                       = 0x0C,
+
+    MMC5633NJL_REG_STATUS_0                 = 0x18,
+    MMC5633NJL_REG_STATUS_1                 = 0x19,
+    MMC5633NJL_REG_ODR                      = 0x1A,
+    MMC5633NJL_REG_CTRL_0                   = 0x1B,
+    MMC5633NJL_REG_CTRL_1                   = 0x1C,
+    MMC5633NJL_REG_CTRL_2                   = 0x1D,
+    MMC5633NJL_REG_ST_X_TH                  = 0x1E,
+    MMC5633NJL_REG_ST_Y_TH                  = 0x1F,
+    MMC5633NJL_REG_ST_Z_TH                  = 0x20,
+    MMC5633NJL_REG_ST_X                     = 0x27,
+    MMC5633NJL_REG_ST_Y                     = 0x28,
+    MMC5633NJL_REG_ST_Z                     = 0x29,
+    MMC5633NJL_REG_PRODUCT_ID               = 0x39,
+
+    // Status bits
+    MMC5633NJL_STATUS_0_INT_MASK            = 0b00000011,
+    MMC5633NJL_STATUS_0_INT_NONE            = 0b00000000,
+    MMC5633NJL_STATUS_0_INT_MEAS_MT_DONE    = 0b00000001,
+    MMC5633NJL_STATUS_0_INT_MDT_FLAG_HIGH   = 0b00000010,
+    MMC5633NJL_STATUS_0_INT_PROCOTOL_ERROR  = 0b00000011,
+
+    MMC5633NJL_STATUS_0_MDT_FLAG            = 0b00000100,
+    MMC5633NJL_STATUS_0_PROCOTOL_ERROR      = 0b00100000,
+
+    MMC5633NJL_STATUS_0_ACTIVTY_MASK        = 0b11000000,
+    MMC5633NJL_STATUS_0_ACTIVTY_POWER_DOWN  = 0b00000000,
+    MMC5633NJL_STATUS_0_ACTIVTY_MEASUREMENT = 0b10000000,
+
+    MMC5633NJL_STATUS_1_MEAS_T_DONE         = 0b00000001,
+    MMC5633NJL_STATUS_1_MEAS_M_DONE         = 0b00000010,
+    MMC5633NJL_STATUS_1_SAT_SENSOR          = 0b00000100,
+    MMC5633NJL_STATUS_1_OTP_READ_DONE       = 0b00001000,
+    MMC5633NJL_STATUS_1_ST_FAIL             = 0b00010000,
+    MMC5633NJL_STATUS_1_MDT_FLAG_INT        = 0b00100000,
+    MMC5633NJL_STATUS_1_MEAS_T_DONE_INT     = 0b01000000,
+    MMC5633NJL_STATUS_1_MEAS_M_DONE_INT     = 0b10000000,
+
+    // Control bits
+    MMC5633NJL_CTRL_0_TAKE_MEAS_T           = 0b00000001,
+    MMC5633NJL_CTRL_0_TAKE_MEAS_M           = 0b00000010,
+    MMC5633NJL_CTRL_0_START_MDT             = 0b00000100,
+    MMC5633NJL_CTRL_0_DO_SET                = 0b00001000,
+    MMC5633NJL_CTRL_0_DO_RESET              = 0b00010000,
+    MMC5633NJL_CTRL_0_AUTO_SR_EN            = 0b00100000,
+    MMC5633NJL_CTRL_0_AUTO_ST_EN            = 0b01000000,
+    MMC5633NJL_CTRL_0_CMM_FREQ_EN           = 0b10000000,
+
+    MMC5633NJL_CTRL_1_BW_MASK               = 0b00000011,
+    MMC5633NJL_CTRL_1_BW_6_6_MS             = 0b00000000,
+    MMC5633NJL_CTRL_1_BW_3_5_MS             = 0b00000001,
+    MMC5633NJL_CTRL_1_BW_2_0_MS             = 0b00000010,
+    MMC5633NJL_CTRL_1_BW_1_2_MS             = 0b00000011,
+
+    MMC5633NJL_CTRL_1_X_INHIBIT             = 0b00000100,
+    MMC5633NJL_CTRL_1_Y_INHIBIT             = 0b00001000,
+    MMC5633NJL_CTRL_1_Z_INHIBIT             = 0b00010000,
+    MMC5633NJL_CTRL_1_ST_ENP                = 0b00100000,
+    MMC5633NJL_CTRL_1_ST_ENM                = 0b01000000,
+    MMC5633NJL_CTRL_1_SW_RESET              = 0b10000000,
+
+    MMC5633NJL_CTRL_2_PRD_SET_MASK          = 0b00000111,
+    MMC5633NJL_CTRL_2_PRD_SET_1_MPS         = 0b00000000,
+    MMC5633NJL_CTRL_2_PRD_SET_25_MPS        = 0b00000001,
+    MMC5633NJL_CTRL_2_PRD_SET_75_MPS        = 0b00000010,
+    MMC5633NJL_CTRL_2_PRD_SET_100_MPS       = 0b00000011,
+    MMC5633NJL_CTRL_2_PRD_SET_250_MPS       = 0b00000100,
+    MMC5633NJL_CTRL_2_PRD_SET_500_MPS       = 0b00000101,
+    MMC5633NJL_CTRL_2_PRD_SET_1000_MPS      = 0b00000110,
+    MMC5633NJL_CTRL_2_PRD_SET_2000_MPS      = 0b00000111,
+
+    MMC5633NJL_CTRL_2_EN_PRD_SET            = 0b00001000,
+    MMC5633NJL_CTRL_2_COMM_EN               = 0b00010000,
+    MMC5633NJL_CTRL_2_INT_MDT_EN            = 0b00100000,
+    MMC5633NJL_CTRL_2_INT_MEAS_DONE_EN      = 0b01000000,
+    MMC5633NJL_CTRL_2_HPOWER                = 0b10000000,
+};
+
+
+
+  static const uint8_t Xout0 = 0x00;
+  static const uint8_t Xout1 = 0x01;
+  static const uint8_t Yout0 = 0x02;
+  static const uint8_t Yout1 = 0x03;
+  static const uint8_t Zout0 = 0x04;
+  static const uint8_t Zout1 = 0x05;
+  static const uint8_t Xout2 = 0x06;
+  static const uint8_t Yout2 = 0x07;
+  static const uint8_t Zout2 = 0x08;
+  static const uint8_t Tout = 0x09;
+  static const uint8_t TPH0 = 0x0A;
+  static const uint8_t TPH1 = 0x0B;
+  static const uint8_t TU = 0x0C;
+  static const uint8_t Status1 = 0x18;
+  static const uint8_t Status0 = 0x19;
+  static const uint8_t ODR = 0x1A;
+  static const uint8_t CTRL_0 = 0x1B;
+  static const uint8_t CTRL_1 = 0x1C;
+  static const uint8_t CTRL_2 = 0x1D;
+  static const uint8_t ST_X_T = 0x1E;
+  static const uint8_t ST_Y_T = 0x1F;
+  static const uint8_t ST_Z_T = 20;
+  static const uint8_t ST_X = 0x27;
+  static const uint8_t ST_Y = 0x28;
+  static const uint8_t ST_Z = 0x29;
+  static const uint8_t Product_ID = 0x39;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

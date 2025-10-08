@@ -1,0 +1,25 @@
+CompileFlags:
+  CompilationDatabase: .
+  
+Diagnostics:
+  UnusedIncludes: None
+  ClangTidy:
+    Remove: 
+      - misc-definitions-in-headers
+
+Index:
+  Background: Build
+
+---
+If:
+  PathMatch: .*\.c$
+CompileFlags:
+  Add:
+    - "-std=gnu11"
+
+---
+If:
+  PathMatch: .*\.(cpp|cc|cxx|c\+\+)$
+CompileFlags:
+  Add:
+    - "-std=gnu++17"
