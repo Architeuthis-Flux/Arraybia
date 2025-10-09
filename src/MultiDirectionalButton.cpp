@@ -13,14 +13,17 @@ MultiDirectionalButton::MultiDirectionalButton(uint8_t pin, uint16_t debounceMs)
     , _currentPosition(BTN_NONE)
     , _lastPosition(BTN_NONE)
     , _lastADC(0)
-    , _threshold_press(900)   // Highest voltage (closest to VCC)
-    , _threshold_right(700)
-    , _threshold_down(500)
-    , _threshold_left(300)
-    , _threshold_up(100)      // Lowest voltage
-    , _threshold_none(50)     // Below this = no button pressed
+    , _center_press(768)   // Center value when PRESS is pressed
+    , _center_right(682)   // Center value when RIGHT is pressed
+    , _center_down(854)    // Center value when DOWN is pressed
+    , _center_left(820)    // Center value when LEFT is pressed
+    , _center_up(511)      // Center value when UP is pressed
+    , _center_none(1023)   // Center value when no button pressed (idle high)
 {
 }
+
+
+
 
 void MultiDirectionalButton::begin() {
     // Configure pin as analog input
@@ -67,14 +70,15 @@ bool MultiDirectionalButton::justReleased() const {
     return (_currentPosition == BTN_NONE && _lastPosition != BTN_NONE);
 }
 
-void MultiDirectionalButton::setThresholds(uint16_t press_min, uint16_t right_min, 
-                                          uint16_t down_min, uint16_t left_min, 
-                                          uint16_t up_min) {
-    _threshold_press = press_min;
-    _threshold_right = right_min;
-    _threshold_down = down_min;
-    _threshold_left = left_min;
-    _threshold_up = up_min;
+void MultiDirectionalButton::setCenterValues(uint16_t press_center, uint16_t right_center, 
+                                            uint16_t down_center, uint16_t left_center, 
+                                            uint16_t up_center, uint16_t none_center) {
+    _center_press = press_center;
+    _center_right = right_center;
+    _center_down = down_center;
+    _center_left = left_center;
+    _center_up = up_center;
+    _center_none = none_center;
 }
 
 void MultiDirectionalButton::printDebugInfo() const {
@@ -94,25 +98,44 @@ void MultiDirectionalButton::printDebugInfo() const {
 }
 
 ButtonPosition MultiDirectionalButton::readPosition() {
-    // Read ADC value (0-1023 for 10-bit ADC on AVR)
+    // Read ADC value (0-1023 for 10-bit ADC)
     _lastADC = analogRead(_pin);
     
-    // Map ADC value to button position
-    // Order from highest to lowest: Press, Right, Down, Left, Up
+    // Nearest-neighbor matching: find which center value is closest
+    // Calculate absolute distance to each center point
+    uint16_t dist_press = abs((int16_t)_lastADC - (int16_t)_center_press);
+    uint16_t dist_right = abs((int16_t)_lastADC - (int16_t)_center_right);
+    uint16_t dist_down = abs((int16_t)_lastADC - (int16_t)_center_down);
+    uint16_t dist_left = abs((int16_t)_lastADC - (int16_t)_center_left);
+    uint16_t dist_up = abs((int16_t)_lastADC - (int16_t)_center_up);
+    uint16_t dist_none = abs((int16_t)_lastADC - (int16_t)_center_none);
     
-    if (_lastADC >= _threshold_press) {
-        return BTN_PRESS;
-    } else if (_lastADC >= _threshold_right) {
-        return BTN_RIGHT;
-    } else if (_lastADC >= _threshold_down) {
-        return BTN_DOWN;
-    } else if (_lastADC >= _threshold_left) {
-        return BTN_LEFT;
-    } else if (_lastADC >= _threshold_up) {
-        return BTN_UP;
-    } else {
-        return BTN_NONE;
+    // Find minimum distance
+    uint16_t min_dist = dist_press;
+    ButtonPosition result = BTN_PRESS;
+    
+    if (dist_right < min_dist) {
+        min_dist = dist_right;
+        result = BTN_RIGHT;
     }
+    if (dist_down < min_dist) {
+        min_dist = dist_down;
+        result = BTN_DOWN;
+    }
+    if (dist_left < min_dist) {
+        min_dist = dist_left;
+        result = BTN_LEFT;
+    }
+    if (dist_up < min_dist) {
+        min_dist = dist_up;
+        result = BTN_UP;
+    }
+    if (dist_none < min_dist) {
+        min_dist = dist_none;
+        result = BTN_NONE;
+    }
+    
+    return result;
 }
 
 

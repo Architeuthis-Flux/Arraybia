@@ -29,7 +29,7 @@ bool MMC5633NJL::begin() {
     delay(10);
     
     // Set default bandwidth to 100Hz
-    if (!setBandwidth(MMC5633NJL_BW_100HZ)) {
+    if (!setBandwidth(MMC5633NJL_BW_200HZ)) {
         return false;
     }
     
@@ -39,10 +39,11 @@ bool MMC5633NJL::begin() {
     }
     
     // Perform initial SET/RESET to degauss the sensor
-    performSet();
-    delay(1);
-    performReset();
-    delay(10);
+    // performSet();
+    // delay(5);
+    // performReset();
+    // delay(10);
+    
     
     return true;
 }

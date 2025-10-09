@@ -71,20 +71,32 @@ public:
     uint16_t getRawADC() const { return _lastADC; }
     
     /**
-     * @brief Set custom ADC thresholds for each button position
-     * @param press_min Minimum ADC for center press
-     * @param right_min Minimum ADC for right
-     * @param down_min Minimum ADC for down
-     * @param left_min Minimum ADC for left
-     * @param up_min Minimum ADC for up
+     * @brief Set center ADC values for each button position (for nearest-neighbor matching)
+     * @param press_center Center ADC value when PRESS is pressed
+     * @param right_center Center ADC value when RIGHT is pressed
+     * @param down_center Center ADC value when DOWN is pressed
+     * @param left_center Center ADC value when LEFT is pressed
+     * @param up_center Center ADC value when UP is pressed
+     * @param none_center Center ADC value when no button is pressed (optional, default 1023)
      */
-    void setThresholds(uint16_t press_min, uint16_t right_min, 
-                      uint16_t down_min, uint16_t left_min, uint16_t up_min);
+    void setCenterValues(uint16_t press_center, uint16_t right_center, 
+                        uint16_t down_center, uint16_t left_center, 
+                        uint16_t up_center, uint16_t none_center = 1023);
     
     /**
      * @brief Print current ADC reading and detected position (for debugging)
      */
     void printDebugInfo() const;
+    
+    /**
+     * @brief Get center values (for debugging)
+     */
+    uint16_t getCenterPress() const { return _center_press; }
+    uint16_t getCenterRight() const { return _center_right; }
+    uint16_t getCenterDown() const { return _center_down; }
+    uint16_t getCenterLeft() const { return _center_left; }
+    uint16_t getCenterUp() const { return _center_up; }
+    uint16_t getCenterNone() const { return _center_none; }
 
 private:
     /**
@@ -106,15 +118,14 @@ private:
     // ADC value
     uint16_t _lastADC;
     
-    // ADC thresholds (calibrated for typical voltage divider)
-    // These are minimum values for each position
-    // Order: highest to lowest ADC value
-    uint16_t _threshold_press;   // ~900-1023 (closest to VCC)
-    uint16_t _threshold_right;   // ~700-899
-    uint16_t _threshold_down;    // ~500-699
-    uint16_t _threshold_left;    // ~300-499
-    uint16_t _threshold_up;      // ~100-299
-    uint16_t _threshold_none;    // <100 (no button or floating)
+    // ADC center values for each button position (nearest-neighbor matching)
+    // The button position is determined by finding which center is closest to current ADC
+    uint16_t _center_press;   // Center value when PRESS button is pressed
+    uint16_t _center_right;   // Center value when RIGHT button is pressed
+    uint16_t _center_down;    // Center value when DOWN button is pressed
+    uint16_t _center_left;    // Center value when LEFT button is pressed
+    uint16_t _center_up;      // Center value when UP button is pressed
+    uint16_t _center_none;    // Center value when no button is pressed (idle state)
 };
 
 #endif // MULTI_DIRECTIONAL_BUTTON_H

@@ -8,8 +8,8 @@
         {
             "name": "PlatformIO",
             "includePath": [
-                "/Users/kevinsanto/Documents/PlatformIO/Projects/arraybiaNew/include",
-                "/Users/kevinsanto/Documents/PlatformIO/Projects/arraybiaNew/src",
+                "/Users/kevinsanto/Documents/GitHub/Arraybia/include",
+                "/Users/kevinsanto/Documents/GitHub/Arraybia/src",
                 "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Wire/src",
                 "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/cores/dxcore/api/deprecated",
                 "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/cores/dxcore",
@@ -36,8 +36,8 @@
             "browse": {
                 "limitSymbolsToIncludedHeaders": true,
                 "path": [
-                    "/Users/kevinsanto/Documents/PlatformIO/Projects/arraybiaNew/include",
-                    "/Users/kevinsanto/Documents/PlatformIO/Projects/arraybiaNew/src",
+                    "/Users/kevinsanto/Documents/GitHub/Arraybia/include",
+                    "/Users/kevinsanto/Documents/GitHub/Arraybia/src",
                     "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/libraries/Wire/src",
                     "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/cores/dxcore/api/deprecated",
                     "/Users/kevinsanto/.platformio/packages/framework-arduino-megaavr-dxcore/cores/dxcore",
@@ -66,7 +66,7 @@
                 "PLATFORMIO=60118",
                 "ARDUINO_AVR_AVR128DB48",
                 "ARDUINO_avrdb",
-                "F_CPU=24000000L",
+                "F_CPU=28000000L",
                 "ARDUINO_ARCH_MEGAAVR",
                 "ARDUINO=10808",
                 "CLOCK_SOURCE=0",

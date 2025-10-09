@@ -201,7 +201,7 @@ bool ISZ2510::readGyro(float* z) {
         return false;
     }
     
-    *z = gyro.z;
+    *z = -gyro.z;
     
     return true;
 }
